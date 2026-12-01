@@ -1,7 +1,7 @@
 {
 	"fps": 30,
 	"tomas": [
-		{"seg": 4.0, "foto": "docentes-diploma", "apaisada": true, "intro": true},
+		{"seg": 4.0, "foto": "inicio", "intro": true},
 		{"seg": 2.6, "foto": "abanderados", "titulo": "Abanderados y escoltas"},
 		{"seg": 8.0, "video": "banderas", "desde": 0.5, "vol": 0.7},
 		{"seg": 3.0, "foto": "institucional", "volanta": "PRESENTACIÓN", "titulo": "Bandera institucional"},
