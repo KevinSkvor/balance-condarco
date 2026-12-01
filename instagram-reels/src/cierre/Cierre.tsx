@@ -9,7 +9,7 @@ import T from './timeline.json';
  * (audio/make_audio_cierre.py) que baja cuando suenan los videos con su audio real.
  */
 
-type Toma = {seg: number; foto?: string; video?: string; desde?: number; vol?: number; volanta?: string; titulo?: string; sub?: string; apaisada?: boolean; intro?: boolean; lento?: boolean};
+type Toma = {seg: number; foto?: string; video?: string; desde?: number; vol?: number; volanta?: string; titulo?: string; sub?: string; apaisada?: boolean; entera?: boolean; intro?: boolean; lento?: boolean};
 const TOMAS = T.tomas as Toma[];
 const FPS = T.fps;
 const XF = 8;
@@ -26,6 +26,16 @@ const Media: React.FC<{t: Toma; n: number}> = ({t, n}) => {
 	const vol = (fr: number) => (t.vol ?? 0) * interpolate(fr, [0, 10, n - 12, n], [0, 1, 1, 0], clamp);
 	const el = (style: React.CSSProperties, muted = false) =>
 		t.foto ? <Img src={src} style={style} /> : <OffthreadVideo src={src} startFrom={Math.round((t.desde ?? 0) * FPS)} muted={muted || !t.vol} volume={vol} style={style} />;
+	if (t.entera) {
+		// foto completa (sin recortar los costados), con un zoom hacia atrás suave
+		const za = 1.18 - 0.18 * ease(f, 0, n);
+		return (
+			<AbsoluteFill style={{background: C.noche}}>
+				{el({position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(36px) brightness(0.5)', transform: 'scale(1.25)'}, true)}
+				<div style={{position: 'absolute', left: 0, right: 0, top: 420, height: 1440, overflow: 'hidden'}}>{el({width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${za})`})}</div>
+			</AbsoluteFill>
+		);
+	}
 	if (t.apaisada) {
 		return (
 			<AbsoluteFill style={{background: C.noche}}>
@@ -92,11 +102,10 @@ const Cierre: React.FC = () => {
 			<div style={{position: 'absolute', top: 500, width: 460, height: 460, borderRadius: '50%', background: C.doradoClaro, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.85 + 0.15 * Math.min(s, 1)})`}}>
 				<Img src={staticFile('img/escudo.png')} style={{width: 290}} />
 			</div>
-			<div style={{position: 'absolute', top: 1020, fontFamily: DISPLAY, fontSize: 78, fontWeight: 700, color: C.azul, opacity: ease(f, 14, 30)}}>
-				¡Hasta el <span style={{color: C.bordo}}>2027</span>!
+			<div style={{position: 'absolute', top: 1020, left: 80, right: 80, textAlign: 'center', fontFamily: DISPLAY, fontSize: 70, lineHeight: 1.08, fontWeight: 700, color: C.azul, opacity: ease(f, 14, 30)}}>
+				Gracias por un año de <span style={{color: C.bordo}}>esfuerzo y aprendizajes</span>
 			</div>
-			<div style={{position: 'absolute', top: 1130, fontFamily: SANS, fontSize: 36, color: C.tintaSuave, opacity: ease(f, 22, 38)}}>Gracias por un año de esfuerzo y aprendizajes</div>
-			<div style={{position: 'absolute', top: 1190, fontFamily: SANS, fontSize: 32, color: C.tintaSuave, opacity: ease(f, 28, 44)}}>Instituto Álvarez Condarco</div>
+			<div style={{position: 'absolute', top: 1260, fontFamily: SANS, fontSize: 34, color: C.tintaSuave, opacity: ease(f, 28, 44)}}>Instituto Álvarez Condarco</div>
 		</AbsoluteFill>
 	);
 };
