@@ -2,8 +2,8 @@
 	"fps": 30,
 	"tomas": [
 		{"seg": 4.0, "foto": "docentes-diploma", "apaisada": true, "intro": true},
-		{"seg": 2.6, "foto": "abanderados", "volanta": "ABANDERADOS Y ESCOLTAS", "titulo": "Nuestras banderas"},
-		{"seg": 8.0, "video": "banderas", "desde": 0.5, "vol": 0.7, "volanta": "ACTO DE CIERRE", "titulo": "Ingreso de las banderas"},
+		{"seg": 2.6, "foto": "abanderados", "titulo": "Abanderados y escoltas"},
+		{"seg": 8.0, "video": "banderas", "desde": 0.5, "vol": 0.7},
 		{"seg": 3.0, "foto": "institucional", "volanta": "PRESENTACIÓN", "titulo": "Bandera institucional"},
 		{"seg": 2.8, "foto": "cambio-1", "volanta": "CAMBIO DE ABANDERADOS", "titulo": "De 6.º a 5.º"},
 		{"seg": 2.8, "foto": "cambio-2", "titulo": "¡Un nuevo compromiso!"},
