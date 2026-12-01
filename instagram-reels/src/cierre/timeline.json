@@ -14,7 +14,7 @@
 		{"seg": 2.4, "foto": "menciones-3"},
 		{"seg": 2.6, "foto": "docentes-diploma", "apaisada": true, "titulo": "Menciones especiales"},
 		{"seg": 5.0, "foto": "gustavo", "volanta": "GRACIAS, PROFE", "titulo": "Gustavo Ovejero", "sub": "Por tantos años de dedicación y cariño", "lento": true},
-		{"seg": 2.8, "foto": "muestra-musica", "volanta": "MUESTRAS DEL AÑO", "titulo": "Arte y música"},
+		{"seg": 2.8, "foto": "muestra-musica", "volanta": "NÚMEROS INTERPRETADOS", "titulo": "Por nuestros alumnos"},
 		{"seg": 2.8, "foto": "muestra-celular", "titulo": "Lo que aprendimos"}
 	],
 	"cierre": 4.5
