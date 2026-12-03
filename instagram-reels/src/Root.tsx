@@ -148,6 +148,7 @@ export const RemotionRoot: React.FC = () => (
 		<Composition id="EgresadosUltimoDia" component={EgresadosUltimoDia} durationInFrames={EGRESADOS_FRAMES} fps={30} width={1080} height={1920} />
 		<Composition id="ActoCierre" component={ActoCierre} durationInFrames={CIERRE_FRAMES} fps={30} width={1080} height={1920} />
 		<Composition id="CarruselOlimpiadas" component={CarruselOlimpiadas} durationInFrames={OLIMPIADAS_PLACAS} fps={30} width={1080} height={1080} />
+		<Composition id="CarruselOlimpiadasVertical" component={CarruselOlimpiadas} durationInFrames={OLIMPIADAS_PLACAS} fps={30} width={1080} height={1350} />
 		<Still id="PostGranja" component={PostGranja} width={1080} height={1440} />
 		<Still id="PostGranja2" component={PostGranja2} width={1080} height={1440} />
 		<Still id="PostGranja3" component={PostGranja3} width={1080} height={1440} />

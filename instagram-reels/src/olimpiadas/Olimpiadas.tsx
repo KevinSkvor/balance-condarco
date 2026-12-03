@@ -11,7 +11,7 @@ type Placa = {foto: string; pos: string; lado: 'arriba' | 'abajo'; volanta?: str
 
 const PLACAS: Placa[] = [
 	{foto: 'trofeos', pos: '50% 66%', lado: 'abajo', logo: true, titulo: <>Olimpíadas <span style={{color: C.sol}}>Malvinenses</span></>},
-	{foto: 'escenario', pos: '62% 50%', lado: 'abajo', titulo: <>¡<span style={{color: C.sol}}>Ganadores</span>!</>},
+	{foto: 'escenario', pos: '70% 50%', lado: 'abajo', titulo: <>¡<span style={{color: C.sol}}>Ganadores</span>!</>},
 	{foto: 'festejo', pos: '50% 50%', lado: 'abajo', titulo: <><span style={{color: C.sol}}>Festejando</span></>},
 	{foto: 'alfombra', pos: '50% 74%', lado: 'abajo', titulo: <>Un día <span style={{color: C.sol}}>inolvidable</span></>},
 	{foto: 'selfie', pos: '50% 66%', lado: 'arriba', titulo: <>¡Gracias, profe <span style={{color: C.sol}}>Naty</span>!</>, sub: 'Por tu compromiso y tu pasión'},
