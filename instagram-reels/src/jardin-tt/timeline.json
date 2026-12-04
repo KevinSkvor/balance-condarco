@@ -1,0 +1,94 @@
+{
+ "fps": 30,
+ "tomas": [
+  {
+   "seg": 4.0,
+   "foto": "foto1",
+   "intro": true
+  },
+  {
+   "seg": 2.8,
+   "foto": "foto2",
+   "volanta": "EXPLORAMOS",
+   "titulo": "La naturaleza"
+  },
+  {
+   "seg": 2.8,
+   "foto": "foto3",
+   "titulo": "Insectos, aves y huerta"
+  },
+  {
+   "seg": 16.3,
+   "video": "v1",
+   "desde": 0.0,
+   "vol": 1
+  },
+  {
+   "seg": 15.9,
+   "video": "v2",
+   "desde": 0.0,
+   "vol": 1
+  },
+  {
+   "seg": 11.8,
+   "video": "v3",
+   "desde": 0.0,
+   "vol": 1
+  },
+  {
+   "seg": 9.4,
+   "video": "v4",
+   "desde": 0.0,
+   "vol": 1,
+   "volanta": "SALA DE 4",
+   "titulo": "Jardineros"
+  },
+  {
+   "seg": 5.7,
+   "video": "v5",
+   "desde": 0.0,
+   "vol": 1
+  },
+  {
+   "seg": 5.8,
+   "video": "v6",
+   "desde": 0.0,
+   "vol": 1,
+   "volanta": "SALA DE 3",
+   "titulo": "Insectos"
+  },
+  {
+   "seg": 9.0,
+   "video": "v7",
+   "desde": 0.0,
+   "vol": 1
+  },
+  {
+   "seg": 6.6,
+   "video": "v8",
+   "desde": 0.0,
+   "vol": 1,
+   "volanta": "SALA DE 5",
+   "titulo": "Aves"
+  },
+  {
+   "seg": 4.7,
+   "video": "v9",
+   "desde": 0.0,
+   "vol": 1
+  },
+  {
+   "seg": 7.0,
+   "video": "v10",
+   "desde": 0.0,
+   "vol": 1
+  },
+  {
+   "seg": 7.7,
+   "video": "v11",
+   "desde": 0.0,
+   "vol": 1
+  }
+ ],
+ "cierre": 4.0
+}
