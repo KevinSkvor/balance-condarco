@@ -67,7 +67,7 @@ const Textos: React.FC<{t: Toma}> = ({t}) => {
 						</div>
 						<div style={{fontFamily: SANS, fontWeight: 700, fontSize: 32, letterSpacing: '0.16em', color: C.sol, marginBottom: 12}}>NIVEL INICIAL · TURNO MAÑANA</div>
 						<div style={{fontFamily: DISPLAY, fontWeight: 700, fontSize: 100, lineHeight: 1.02, letterSpacing: '-0.02em', color: C.papel}}>
-							Muestra de <span style={{color: C.sol}}>Jardín</span>
+							Muestra de <span style={{color: C.sol}}>Jardín</span><br />e <span style={{color: C.sol}}>Inglés</span>
 						</div>
 						<div style={{fontFamily: SANS, fontWeight: 600, fontSize: 38, color: C.doradoClaro, marginTop: 14, opacity: sub}}>Un viaje por el mar · 2026</div>
 					</>
