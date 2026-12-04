@@ -37,6 +37,7 @@ import {ExamenAexalevi} from './aexalevi/Aexalevi';
 import {ExamenOral} from './oral/Oral';
 import {EGRESADOS_FRAMES, EgresadosUltimoDia} from './egresados/Egresados';
 import {ActoCierre, CIERRE_FRAMES} from './cierre/Cierre';
+import {JARDIN_FRAMES, MuestraJardin} from './jardin/MuestraJardin';
 import {CarruselOlimpiadas, OLIMPIADAS_PLACAS} from './olimpiadas/Olimpiadas';
 import TOr from './oral/timeline.json';
 import {PostOte, PostOte2, PostOte3, PostOte4} from './ote/PostOte';
@@ -149,6 +150,7 @@ export const RemotionRoot: React.FC = () => (
 		<Composition id="ActoCierre" component={ActoCierre} durationInFrames={CIERRE_FRAMES} fps={30} width={1080} height={1920} />
 		<Composition id="CarruselOlimpiadas" component={CarruselOlimpiadas} durationInFrames={OLIMPIADAS_PLACAS} fps={30} width={1080} height={1080} />
 		<Composition id="CarruselOlimpiadasVertical" component={CarruselOlimpiadas} durationInFrames={OLIMPIADAS_PLACAS} fps={30} width={1080} height={1350} />
+		<Composition id="MuestraJardin" component={MuestraJardin} durationInFrames={JARDIN_FRAMES} fps={30} width={1080} height={1920} />
 		<Still id="PostGranja" component={PostGranja} width={1080} height={1440} />
 		<Still id="PostGranja2" component={PostGranja2} width={1080} height={1440} />
 		<Still id="PostGranja3" component={PostGranja3} width={1080} height={1440} />

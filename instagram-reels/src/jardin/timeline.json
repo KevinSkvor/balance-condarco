@@ -1,0 +1,19 @@
+{
+	"fps": 30,
+	"tomas": [
+		{"seg": 4.0, "foto": "foto1", "intro": true},
+		{"seg": 2.6, "foto": "foto2"},
+		{"seg": 10.0, "video": "v1", "desde": 0.0, "vol": 1},
+		{"seg": 2.6, "foto": "foto3"},
+		{"seg": 9.0, "video": "v2", "desde": 0.0, "vol": 1},
+		{"seg": 6.4, "video": "v3", "desde": 0.0, "vol": 1},
+		{"seg": 10.0, "video": "v4", "desde": 0.0, "vol": 1},
+		{"seg": 2.6, "foto": "foto4"},
+		{"seg": 9.0, "video": "v5", "desde": 0.0, "vol": 1},
+		{"seg": 2.6, "foto": "foto5"},
+		{"seg": 8.2, "video": "v6", "desde": 0.0, "vol": 1},
+		{"seg": 2.6, "foto": "foto6"},
+		{"seg": 9.0, "video": "v7", "desde": 0.0, "vol": 1}
+	],
+	"cierre": 4.0
+}
