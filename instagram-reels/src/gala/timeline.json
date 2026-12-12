@@ -1,0 +1,87 @@
+{
+ "fps": 30,
+ "tomas": [
+  {
+   "seg": 4.2,
+   "foto": "foto1",
+   "entera": true,
+   "intro": true,
+   "top": 820,
+   "alto": 810
+  },
+  {
+   "seg": 2.8,
+   "foto": "foto2",
+   "volanta": "PLACAS",
+   "titulo": "15 años de trayectoria"
+  },
+  {
+   "seg": 2.6,
+   "foto": "foto3"
+  },
+  {
+   "seg": 2.8,
+   "foto": "foto4",
+   "titulo": "Nuestras banderas"
+  },
+  {
+   "seg": 2.8,
+   "foto": "foto5",
+   "volanta": "POR SU TRAYECTORIA",
+   "titulo": "Ininterrumpida"
+  },
+  {
+   "seg": 2.6,
+   "foto": "foto6"
+  },
+  {
+   "seg": 3.0,
+   "foto": "foto7",
+   "entera": true,
+   "titulo": "¡Promo 2026!",
+   "top": 760,
+   "alto": 810
+  },
+  {
+   "seg": 17.1,
+   "video": "v1",
+   "desde": 0.0,
+   "vol": 1,
+   "volanta": "UN VIDEO PARA ELLOS",
+   "titulo": "Nuestra historia"
+  },
+  {
+   "seg": 8.4,
+   "video": "v2",
+   "desde": 0.0,
+   "vol": 1
+  },
+  {
+   "seg": 4.8,
+   "video": "v3",
+   "desde": 0.0,
+   "vol": 1,
+   "titulo": "¡Ingreso de los egresados!"
+  },
+  {
+   "seg": 4.1,
+   "video": "v4",
+   "desde": 0.0,
+   "vol": 1
+  },
+  {
+   "seg": 6.5,
+   "video": "v5",
+   "desde": 0.0,
+   "vol": 1
+  },
+  {
+   "seg": 5.4,
+   "video": "v6",
+   "desde": 0.0,
+   "vol": 1,
+   "titulo": "¡Tira de gorras!"
+  }
+ ],
+ "cierre": 4.5
+}
