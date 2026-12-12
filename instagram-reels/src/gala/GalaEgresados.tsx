@@ -9,7 +9,7 @@ import T from './timeline.json';
  * la música propia (audio/make_audio_gala.py) suena sólo en fotos, portada y cierre.
  */
 
-type Toma = {seg: number; foto?: string; video?: string; desde?: number; vol?: number; volanta?: string; titulo?: string; sub?: string; apaisada?: boolean; entera?: boolean; top?: number; alto?: number; intro?: boolean; lento?: boolean};
+type Toma = {seg: number; foto?: string; video?: string; desde?: number; vol?: number; volanta?: string; titulo?: string; sub?: string; apaisada?: boolean; entera?: boolean; top?: number; alto?: number; intro?: boolean; logo?: boolean; lento?: boolean};
 const TOMAS = T.tomas as Toma[];
 const FPS = T.fps;
 const XF = 8;
@@ -53,6 +53,15 @@ const Textos: React.FC<{t: Toma}> = ({t}) => {
 	const f = useCurrentFrame();
 	const s = sp(f, 6, {damping: 14, stiffness: 150});
 	const sub = ease(f, 26, 44);
+	if (t.logo && !t.titulo && !t.intro) {
+		return (
+			<div style={{position: 'absolute', top: 230, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: Math.min(1, s * 2)}}>
+				<div style={{width: 250, height: 250, borderRadius: '50%', background: C.papel, boxShadow: '0 16px 40px rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.8 + 0.2 * Math.min(s, 1)})`}}>
+					<Img src={staticFile('img/escudo.png')} style={{width: 175}} />
+				</div>
+			</div>
+		);
+	}
 	if (!t.titulo && !t.volanta && !t.intro) return null;
 	return (
 		<>

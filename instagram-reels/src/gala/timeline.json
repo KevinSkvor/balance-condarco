@@ -12,8 +12,7 @@
   {
    "seg": 2.8,
    "foto": "foto2",
-   "volanta": "PLACAS",
-   "titulo": "15 años de trayectoria"
+   "logo": true
   },
   {
    "seg": 2.6,
@@ -21,8 +20,7 @@
   },
   {
    "seg": 2.8,
-   "foto": "foto4",
-   "titulo": "Nuestras banderas"
+   "foto": "foto4"
   },
   {
    "seg": 2.8,
@@ -35,20 +33,11 @@
    "foto": "foto6"
   },
   {
-   "seg": 3.0,
-   "foto": "foto7",
-   "entera": true,
-   "titulo": "¡Promo 2026!",
-   "top": 760,
-   "alto": 810
-  },
-  {
    "seg": 17.1,
    "video": "v1",
    "desde": 0.0,
    "vol": 1,
-   "volanta": "UN VIDEO PARA ELLOS",
-   "titulo": "Nuestra historia"
+   "titulo": "Comienzo de su historia"
   },
   {
    "seg": 8.4,
@@ -81,6 +70,14 @@
    "desde": 0.0,
    "vol": 1,
    "titulo": "¡Tira de gorras!"
+  },
+  {
+   "seg": 3.0,
+   "foto": "foto7",
+   "entera": true,
+   "titulo": "¡Promo 2026!",
+   "top": 760,
+   "alto": 810
   }
  ],
  "cierre": 4.5
