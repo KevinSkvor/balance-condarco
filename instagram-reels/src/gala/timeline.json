@@ -33,8 +33,15 @@
    "foto": "foto6"
   },
   {
-   "seg": 3.8,
-   "video": "v7",
+   "seg": 4.8,
+   "video": "v3",
+   "desde": 0.0,
+   "vol": 1,
+   "titulo": "¡Ingreso de los egresados!"
+  },
+  {
+   "seg": 6.5,
+   "video": "v5",
    "desde": 0.0,
    "vol": 1
   },
@@ -52,25 +59,6 @@
    "vol": 1
   },
   {
-   "seg": 4.8,
-   "video": "v3",
-   "desde": 0.0,
-   "vol": 1,
-   "titulo": "¡Ingreso de los egresados!"
-  },
-  {
-   "seg": 4.1,
-   "video": "v4",
-   "desde": 0.0,
-   "vol": 1
-  },
-  {
-   "seg": 6.5,
-   "video": "v5",
-   "desde": 0.0,
-   "vol": 1
-  },
-  {
    "seg": 3.0,
    "foto": "foto7",
    "entera": true,
@@ -83,7 +71,7 @@
    "video": "v6",
    "desde": 0.0,
    "vol": 1,
-   "titulo": "¡Tira de gorras!"
+   "titulo": "FIN"
   }
  ],
  "cierre": 0
