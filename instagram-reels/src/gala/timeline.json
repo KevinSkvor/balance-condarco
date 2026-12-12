@@ -10,6 +10,19 @@
    "alto": 810
   },
   {
+   "seg": 4.8,
+   "video": "v3",
+   "desde": 0.0,
+   "vol": 1,
+   "titulo": "¡Ingreso de los egresados!"
+  },
+  {
+   "seg": 6.5,
+   "video": "v5",
+   "desde": 0.0,
+   "vol": 1
+  },
+  {
    "seg": 2.8,
    "foto": "foto2",
    "logo": true
@@ -31,19 +44,6 @@
   {
    "seg": 2.6,
    "foto": "foto6"
-  },
-  {
-   "seg": 4.8,
-   "video": "v3",
-   "desde": 0.0,
-   "vol": 1,
-   "titulo": "¡Ingreso de los egresados!"
-  },
-  {
-   "seg": 6.5,
-   "video": "v5",
-   "desde": 0.0,
-   "vol": 1
   },
   {
    "seg": 17.1,
