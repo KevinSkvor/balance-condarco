@@ -22,6 +22,7 @@ frames = [round(t["seg"] * FPS) for t in T["tomas"]]
 inicios = np.cumsum([0] + frames[:-1])
 FIN = (inicios[-1] + frames[-1]) / FPS
 TOTAL = FIN + T["cierre"]
+FIN_VIDEOS = max((a + n) / FPS for t, a, n in zip(T["tomas"], inicios, frames) if t.get("video"))
 N = int(SR * TOTAL)
 BEAT = 60 / 128
 rng = np.random.default_rng(2026)
@@ -138,8 +139,10 @@ for k, (t, a) in enumerate(zip(T["tomas"], inicios)):
     if k and t.get("foto") and T["tomas"][k - 1].get("video"):
         place(barrido(1.2), a / FPS - 1.2, gain=0.12)
         place(platillo(), a / FPS, gain=0.25)
-place(barrido(1.6), FIN - 1.6, gain=0.35)
-place(platillo(), FIN, gain=0.45)
+place(barrido(1.6), FIN_VIDEOS - 1.6, gain=0.35)
+place(platillo(), FIN_VIDEOS, gain=0.45)
+place(kick(), FIN_VIDEOS, gain=0.9)
+place(platillo(), FIN, gain=0.3)
 place(kick(), FIN, gain=0.9)
 # acorde final, abierto, en los últimos 2 segundos
 place(pad([60, 64, 67, 72, 76], 2.0), TOTAL - 2.0, gain=0.8)
@@ -158,7 +161,7 @@ for t, a, n in zip(T["tomas"], inicios, frames):
     if t.get("video"):
         nivel[int(a / FPS * SR) : int((a + n) / FPS * SR)] = 0.0
 # en el último segundo y medio de la tira de gorras la música ya empieza a subir hacia el cierre
-i_fin = int(FIN * SR)
+i_fin = int(FIN_VIDEOS * SR)
 nivel[i_fin - int(1.5 * SR) : i_fin] = np.linspace(0, 0.85, int(1.5 * SR))
 nivel = lowpass(nivel, int(0.3 * SR))[:N]
 nivel = np.pad(nivel, (0, N - len(nivel)), constant_values=1)
