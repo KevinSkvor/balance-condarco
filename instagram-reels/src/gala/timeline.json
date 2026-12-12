@@ -10,6 +10,26 @@
    "alto": 810
   },
   {
+   "seg": 2.8,
+   "foto": "foto2",
+   "logo": true
+  },
+  {
+   "seg": 2.6,
+   "foto": "foto3"
+  },
+  {
+   "seg": 4.8,
+   "video": "v3",
+   "desde": 0.0,
+   "vol": 1,
+   "titulo": "¡Ingreso de los egresados!"
+  },
+  {
+   "seg": 2.8,
+   "foto": "foto4"
+  },
+  {
    "seg": 17.1,
    "video": "v1",
    "desde": 0.0,
@@ -23,11 +43,10 @@
    "vol": 1
   },
   {
-   "seg": 4.8,
-   "video": "v3",
-   "desde": 0.0,
-   "vol": 1,
-   "titulo": "¡Ingreso de los egresados!"
+   "seg": 2.8,
+   "foto": "foto5",
+   "volanta": "POR SU TRAYECTORIA",
+   "titulo": "Ininterrumpida"
   },
   {
    "seg": 6.5,
@@ -36,43 +55,17 @@
    "vol": 1
   },
   {
-   "seg": 2.8,
-   "foto": "foto2",
-   "logo": true
-  },
-  {
-   "seg": 2.6,
-   "foto": "foto3"
-  },
-  {
-   "seg": 2.8,
-   "foto": "foto4"
-  },
-  {
-   "seg": 2.8,
-   "foto": "foto5",
-   "volanta": "POR SU TRAYECTORIA",
-   "titulo": "Ininterrumpida"
-  },
-  {
-   "seg": 2.6,
-   "foto": "foto6"
-  },
-  {
    "seg": 3.0,
    "foto": "foto7",
    "entera": true,
    "titulo": "¡Promo 2026!",
    "top": 760,
    "alto": 810
-  },
-  {
-   "seg": 5.4,
-   "video": "v6",
-   "desde": 0.0,
-   "vol": 1,
-   "titulo": "FIN"
   }
  ],
- "cierre": 0
+ "cierre": 0,
+ "_pendientes": [
+  "foto6",
+  "v6"
+ ]
 }
