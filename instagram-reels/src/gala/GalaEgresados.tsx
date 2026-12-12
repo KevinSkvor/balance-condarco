@@ -119,7 +119,9 @@ const Cierre: React.FC = () => {
 	);
 };
 
-export const GalaEgresados: React.FC = () => (
+export const GalaEgresados: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
 	<AbsoluteFill style={{background: C.noche, fontFamily: SANS}}>
 		<Audio src={staticFile('gala/soundtrack.wav')} />
 		{TOMAS.map((t, i) => {
@@ -139,5 +141,8 @@ export const GalaEgresados: React.FC = () => (
 				<div key={c} style={{flex: 1, background: c}} />
 			))}
 		</div>
+		{/* el reel termina con la tira de gorras: fundido a negro al final */}
+		<AbsoluteFill style={{background: '#000', opacity: interpolate(f, [GALA_FRAMES - 20, GALA_FRAMES - 1], [0, 1], clamp)}} />
 	</AbsoluteFill>
-);
+	);
+};

@@ -65,20 +65,20 @@
    "vol": 1
   },
   {
-   "seg": 5.4,
-   "video": "v6",
-   "desde": 0.0,
-   "vol": 1,
-   "titulo": "¡Tira de gorras!"
-  },
-  {
    "seg": 3.0,
    "foto": "foto7",
    "entera": true,
    "titulo": "¡Promo 2026!",
    "top": 760,
    "alto": 810
+  },
+  {
+   "seg": 5.4,
+   "video": "v6",
+   "desde": 0.0,
+   "vol": 1,
+   "titulo": "¡Tira de gorras!"
   }
  ],
- "cierre": 4.5
+ "cierre": 0
 }
