@@ -125,29 +125,22 @@ const Confeti: React.FC = () => {
 	);
 };
 
-/** Cierre de gala: fondo azul noche con confeti, escudo, "Promo 2026" y la foto del equipo del colegio. */
+/** Cierre de gala: fondo azul noche con confeti, escudo y saludo a los egresados. */
 const Cierre: React.FC = () => {
 	const f = useCurrentFrame();
-	const s = sp(f, 4, {damping: 12, stiffness: 110});
-	const foto = sp(f, 30, {damping: 14, stiffness: 90});
+	const s = sp(f, 6, {damping: 12, stiffness: 110});
 	const brillo = 0.5 + 0.5 * Math.sin(f / 9);
 	return (
-		<AbsoluteFill style={{background: `radial-gradient(circle at 50% 35%, #1d2c75 0%, ${C.noche} 70%)`, alignItems: 'center', opacity: ease(f, 0, 14)}}>
+		<AbsoluteFill style={{background: `radial-gradient(circle at 50% 40%, #1d2c75 0%, ${C.noche} 70%)`, alignItems: 'center', opacity: ease(f, 0, 14)}}>
 			<Confeti />
-			<div style={{position: 'absolute', top: 150, width: 210, height: 210, borderRadius: '50%', background: C.papel, boxShadow: `0 0 0 7px ${C.dorado}, 0 0 ${40 + 30 * brillo}px rgba(255,200,80,0.45)`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.7 + 0.3 * Math.min(s, 1)})`}}>
-				<Img src={staticFile('img/escudo.png')} style={{width: 140}} />
+			<div style={{position: 'absolute', top: 440, width: 400, height: 400, borderRadius: '50%', background: C.papel, boxShadow: `0 0 0 10px ${C.dorado}, 0 0 ${60 + 40 * brillo}px rgba(255,200,80,0.45)`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.7 + 0.3 * Math.min(s, 1)})`}}>
+				<Img src={staticFile('img/escudo.png')} style={{width: 260}} />
 			</div>
-			<div style={{position: 'absolute', top: 410, fontFamily: SANS, fontWeight: 700, fontSize: 32, letterSpacing: '0.22em', color: C.doradoClaro, opacity: ease(f, 10, 24)}}>¡FELICITACIONES, EGRESADOS!</div>
-			<div style={{position: 'absolute', top: 460, fontFamily: DISPLAY, fontWeight: 700, fontSize: 132, lineHeight: 1, letterSpacing: '-0.02em', color: C.papel, opacity: ease(f, 16, 32), transform: `translateY(${(1 - ease(f, 16, 32)) * 40}px)`}}>
-				Promo <span style={{color: C.sol}}>2026</span>
+			<div style={{position: 'absolute', top: 930, left: 60, right: 60, textAlign: 'center', fontFamily: DISPLAY, fontWeight: 700, fontSize: 104, lineHeight: 1.04, letterSpacing: '-0.02em', color: C.papel, opacity: ease(f, 18, 36), transform: `translateY(${(1 - ease(f, 18, 36)) * 40}px)`}}>
+				¡Felicitaciones, <span style={{color: C.sol}}>egresados</span>!
 			</div>
-			<div style={{position: 'absolute', top: 660, left: 60, right: 60, height: 720, borderRadius: 26, overflow: 'hidden', boxShadow: `0 0 0 5px ${C.dorado}, 0 30px 70px rgba(0,0,0,0.5)`, opacity: Math.min(1, foto * 1.5), transform: `translateY(${(1 - Math.min(foto, 1)) * 80}px) scale(${0.94 + 0.06 * Math.min(foto, 1)})`}}>
-				<Img src={staticFile('img/gala/equipo.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.06 - 0.06 * ease(f, 30, 210)})`}} />
-			</div>
-			<div style={{position: 'absolute', top: 1430, left: 60, right: 60, textAlign: 'center', fontFamily: DISPLAY, fontWeight: 700, fontSize: 54, lineHeight: 1.1, color: C.papel, opacity: ease(f, 60, 80)}}>
-				¡Éxitos en el camino <span style={{color: C.sol}}>que empieza!</span>
-			</div>
-			<div style={{position: 'absolute', top: 1520, left: 60, right: 60, textAlign: 'center', fontFamily: SANS, fontWeight: 600, fontSize: 36, color: C.doradoClaro, opacity: ease(f, 74, 94)}}>Con cariño, el equipo del Instituto Álvarez Condarco</div>
+			<div style={{position: 'absolute', top: 1190, fontFamily: SANS, fontWeight: 600, fontSize: 42, color: C.doradoClaro, opacity: ease(f, 34, 52)}}>¡Éxitos en el camino que empieza!</div>
+			<div style={{position: 'absolute', top: 1290, fontFamily: SANS, fontSize: 34, letterSpacing: '0.04em', color: 'rgba(255,255,255,0.8)', opacity: ease(f, 44, 62)}}>Instituto Álvarez Condarco</div>
 		</AbsoluteFill>
 	);
 };
