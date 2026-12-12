@@ -103,18 +103,44 @@ const Toma: React.FC<{t: Toma; n: number; primera: boolean}> = ({t, n, primera})
 	);
 };
 
+/** Confeti dorado y tricolor que cae sobre el cierre. */
+const Confeti: React.FC = () => {
+	const f = useCurrentFrame();
+	const r = (i: number) => {
+		const x = Math.sin(i * 12.9898) * 43758.5453;
+		return x - Math.floor(x);
+	};
+	const cols = [C.sol, C.dorado, C.doradoClaro, C.celeste, C.papel];
+	return (
+		<svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+			{Array.from({length: 70}, (_, i) => {
+				const v = 6 + r(i + 4) * 7;
+				const y = ((r(i + 9) * 2200 + f * v) % 2200) - 160;
+				const x = r(i) * 1080 + Math.sin(f / 11 + i) * 28;
+				const w = 9 + r(i + 7) * 9;
+				return <rect key={i} x={x} y={y} width={w} height={w * 1.7} rx={2} fill={cols[i % cols.length]} opacity={0.9} transform={`rotate(${f * (4 + r(i) * 6) + i * 30} ${x + w / 2} ${y + w})`} />;
+			})}
+		</svg>
+	);
+};
+
+/** Cierre de gala: fondo azul noche, escudo, "Promo 2026" en dorado y confeti. */
 const Cierre: React.FC = () => {
 	const f = useCurrentFrame();
-	const s = sp(f, 4, {damping: 13, stiffness: 120});
+	const s = sp(f, 6, {damping: 12, stiffness: 110});
+	const brillo = 0.5 + 0.5 * Math.sin(f / 9);
 	return (
-		<AbsoluteFill style={{background: C.crema, alignItems: 'center', opacity: ease(f, 0, 12)}}>
-			<div style={{position: 'absolute', top: 500, width: 460, height: 460, borderRadius: '50%', background: C.doradoClaro, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.85 + 0.15 * Math.min(s, 1)})`}}>
-				<Img src={staticFile('img/escudo.png')} style={{width: 290}} />
+		<AbsoluteFill style={{background: `radial-gradient(circle at 50% 40%, #1d2c75 0%, ${C.noche} 70%)`, alignItems: 'center', opacity: ease(f, 0, 14)}}>
+			<Confeti />
+			<div style={{position: 'absolute', top: 420, width: 400, height: 400, borderRadius: '50%', background: C.papel, boxShadow: `0 0 0 10px ${C.dorado}, 0 0 ${60 + 40 * brillo}px rgba(255,200,80,0.45)`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.7 + 0.3 * Math.min(s, 1)})`}}>
+				<Img src={staticFile('img/escudo.png')} style={{width: 260}} />
 			</div>
-			<div style={{position: 'absolute', top: 1020, left: 80, right: 80, textAlign: 'center', fontFamily: DISPLAY, fontSize: 70, lineHeight: 1.08, fontWeight: 700, color: C.azul, opacity: ease(f, 14, 30)}}>
-				¡Felicitaciones, <span style={{color: C.bordo}}>egresados</span>!
+			<div style={{position: 'absolute', top: 900, fontFamily: SANS, fontWeight: 700, fontSize: 34, letterSpacing: '0.22em', color: C.doradoClaro, opacity: ease(f, 16, 30)}}>¡FELICITACIONES, EGRESADOS!</div>
+			<div style={{position: 'absolute', top: 960, fontFamily: DISPLAY, fontWeight: 700, fontSize: 150, lineHeight: 1, letterSpacing: '-0.02em', color: C.papel, opacity: ease(f, 22, 40), transform: `translateY(${(1 - ease(f, 22, 40)) * 40}px)`}}>
+				Promo <span style={{color: C.sol}}>2026</span>
 			</div>
-			<div style={{position: 'absolute', top: 1260, fontFamily: SANS, fontSize: 34, color: C.tintaSuave, opacity: ease(f, 28, 44)}}>Instituto Álvarez Condarco</div>
+			<div style={{position: 'absolute', top: 1160, fontFamily: SANS, fontWeight: 600, fontSize: 38, color: C.doradoClaro, opacity: ease(f, 36, 54)}}>¡Éxitos en el camino que empieza!</div>
+			<div style={{position: 'absolute', top: 1260, fontFamily: SANS, fontSize: 32, color: 'rgba(255,255,255,0.75)', opacity: ease(f, 44, 60)}}>Instituto Álvarez Condarco</div>
 		</AbsoluteFill>
 	);
 };
@@ -141,7 +167,7 @@ export const GalaEgresados: React.FC = () => {
 				<div key={c} style={{flex: 1, background: c}} />
 			))}
 		</div>
-		{/* el reel termina con la tira de gorras: fundido a negro al final */}
+		{/* fundido a negro al final del cierre */}
 		<AbsoluteFill style={{background: '#000', opacity: interpolate(f, [GALA_FRAMES - 20, GALA_FRAMES - 1], [0, 1], clamp)}} />
 	</AbsoluteFill>
 	);

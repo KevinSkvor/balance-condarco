@@ -114,7 +114,7 @@ def barrido(d):
 PROG = [(45, [69, 72, 76]), (41, [69, 72, 77]), (48, [67, 72, 76]), (43, [67, 71, 74])]
 ARP = [0, 1, 2, 1, 0, 2, 1, 2]
 bar = 0
-while bar * 4 * BEAT < FIN + 4 * BEAT:
+while bar * 4 * BEAT < TOTAL - 2.0:
     t0 = bar * 4 * BEAT
     root, chord = PROG[bar % 4]
     place(pad(chord + [chord[0] - 12], 4 * BEAT), t0, gain=0.5)
@@ -138,10 +138,11 @@ for k, (t, a) in enumerate(zip(T["tomas"], inicios)):
     if k and t.get("foto") and T["tomas"][k - 1].get("video"):
         place(barrido(1.2), a / FPS - 1.2, gain=0.12)
         place(platillo(), a / FPS, gain=0.25)
-place(platillo(), FIN, gain=0.3)
-# acorde final
-place(pad([60, 64, 67, 72, 76], TOTAL - FIN), FIN, gain=0.7)
+place(platillo(), FIN, gain=0.35)
 place(kick(), FIN, gain=0.9)
+# acorde final, abierto, en los últimos 2 segundos
+place(pad([60, 64, 67, 72, 76], 2.0), TOTAL - 2.0, gain=0.8)
+place(platillo(), TOTAL - 2.0, gain=0.3)
 
 # reverb corta
 ir_t = tv(1.4)
