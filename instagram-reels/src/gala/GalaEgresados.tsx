@@ -167,6 +167,8 @@ export const GalaEgresados: React.FC = () => {
 				<div key={c} style={{flex: 1, background: c}} />
 			))}
 		</div>
+		{/* destello blanco que une la tira de gorras con el cierre */}
+		<AbsoluteFill style={{background: C.papel, opacity: interpolate(f, [FIN - 10, FIN, FIN + 14], [0, 0.9, 0], clamp), pointerEvents: 'none'}} />
 		{/* fundido a negro al final del cierre */}
 		<AbsoluteFill style={{background: '#000', opacity: interpolate(f, [GALA_FRAMES - 20, GALA_FRAMES - 1], [0, 1], clamp)}} />
 	</AbsoluteFill>
