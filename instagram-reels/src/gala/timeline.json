@@ -10,6 +10,19 @@
    "alto": 810
   },
   {
+   "seg": 17.1,
+   "video": "v1",
+   "desde": 0.0,
+   "vol": 1,
+   "titulo": "Comienzo de su historia"
+  },
+  {
+   "seg": 8.4,
+   "video": "v2",
+   "desde": 0.0,
+   "vol": 1
+  },
+  {
    "seg": 4.8,
    "video": "v3",
    "desde": 0.0,
@@ -44,19 +57,6 @@
   {
    "seg": 2.6,
    "foto": "foto6"
-  },
-  {
-   "seg": 17.1,
-   "video": "v1",
-   "desde": 0.0,
-   "vol": 1,
-   "titulo": "Comienzo de su historia"
-  },
-  {
-   "seg": 8.4,
-   "video": "v2",
-   "desde": 0.0,
-   "vol": 1
   },
   {
    "seg": 3.0,
