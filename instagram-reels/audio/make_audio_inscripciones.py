@@ -86,7 +86,7 @@ while bar * 4 * BEAT < TOTAL - 2:
         place(bajo(root - 12, BEAT), tb, gain=0.3)
     bar += 1
 # dings en cada aparición (frames a 30 fps)
-for fr, n in [(4, 84), (26, 79), (52, 88), (78, 84), (100, 88), (122, 91), (175, 96)]:
+for fr, n in [(4, 84), (26, 79), (52, 88), (78, 84), (100, 88), (122, 91), (175, 96), (196, 91)]:
     place(ding(n), fr / 30, pan=0.2, gain=0.16)
 # acorde final
 t = tv(2.2)

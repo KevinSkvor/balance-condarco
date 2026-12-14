@@ -57,7 +57,7 @@ const Pieza: React.FC<{alto: number}> = ({alto}) => {
 	const f = useCurrentFrame();
 	const historia = alto > 1500;
 	// posiciones verticales según el formato
-	const Y = historia ? {escudo: 250, nombre: 490, titulo: 560, anio: 810, fotos: 980, contacto: 1480, web: 1560} : {escudo: 46, nombre: 278, titulo: 328, anio: 540, fotos: 660, contacto: 1080, web: 1145};
+	const Y = historia ? {escudo: 250, nombre: 490, titulo: 560, anio: 810, fotos: 980, contacto: 1480, web: 1540, mail: 1680} : {escudo: 40, nombre: 268, titulo: 316, anio: 524, fotos: 640, contacto: 1050, web: 1106, mail: 1232};
 	const escudo = sp(f, 4, {damping: 11, stiffness: 120});
 	const palabras = ['Inscripciones', 'abiertas'];
 	const anio = sp(f, 52, {damping: 9, stiffness: 160});
@@ -103,6 +103,13 @@ const Pieza: React.FC<{alto: number}> = ({alto}) => {
 					<path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" />
 				</svg>
 				alvarezcondarco.com
+			</div>
+			<div style={{position: 'absolute', top: Y.mail, display: 'flex', alignItems: 'center', gap: 14, fontWeight: 600, fontSize: 40, color: C.papel, opacity: ease(f, 196, 214), transform: `translateY(${(1 - ease(f, 196, 214)) * 20}px)`}}>
+				<svg width={44} height={44} viewBox="0 0 24 24" fill="none" stroke={C.doradoClaro} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+					<rect x={2} y={4} width={20} height={16} rx={2} />
+					<path d="M2 6l10 7 10-7" />
+				</svg>
+				acondarco2020@gmail.com
 			</div>
 			<div style={{position: 'absolute', left: 0, right: 0, bottom: 0, display: 'flex', height: 16}}>
 				{[C.sol, C.celeste, C.bordo].map((c, i) => (
