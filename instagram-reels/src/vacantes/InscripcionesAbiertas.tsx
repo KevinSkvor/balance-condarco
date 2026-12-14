@@ -96,7 +96,7 @@ const Pieza: React.FC<{alto: number}> = ({alto}) => {
 				))}
 			</div>
 			{/* contacto */}
-			<div style={{position: 'absolute', top: Y.contacto, fontWeight: 600, fontSize: 38, color: C.papel, opacity: ease(f, 160, 178)}}>Informes e inscripción en</div>
+			<div style={{position: 'absolute', top: Y.contacto, fontWeight: 600, fontSize: 38, color: C.papel, opacity: ease(f, 160, 178)}}>Información</div>
 			<div style={{position: 'absolute', top: Y.web, padding: '16px 48px 20px', borderRadius: 999, background: C.sol, color: C.noche, fontFamily: DISPLAY, fontWeight: 700, fontSize: 64, boxShadow: '0 14px 34px rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', gap: 18, transform: `scale(${Math.min(web, 1.05) * pulso})`, opacity: Math.min(1, web * 2)}}>
 				<svg width={52} height={52} viewBox="0 0 24 24" fill="none" stroke={C.noche} strokeWidth={2.2} strokeLinecap="round">
 					<circle cx={12} cy={12} r={10} />
