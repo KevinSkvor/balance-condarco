@@ -20,8 +20,8 @@ const PLACAS: Placa[] = [
 	{pos: '50% 50%', titulo: <>Con {D('orgullo')}</>},
 	{pos: '50% 50%', titulo: <>¡A {D('celebrar')}!</>},
 	{pos: '50% 50%', lado: 'arriba', titulo: <>Un recuerdo {D('para siempre')}</>},
-	{pos: '50% 60%', titulo: <>Egresados {D('2026')}</>},
-	{pos: '50% 60%'},
+	{pos: '50% 60%', volanta: 'EGRESADOS 2026', titulo: <>6.º {D('A')}</>},
+	{pos: '50% 60%', volanta: 'EGRESADOS 2026', titulo: <>6.º {D('B')}</>},
 	{pos: '50% 50%', titulo: <>Rumbo a la {D('Secundaria')}</>, logo: true},
 ];
 export const EGRESO_PRIM_PLACAS = PLACAS.length;
