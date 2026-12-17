@@ -8,11 +8,11 @@ import {C, DISPLAY, SANS} from '../lib';
  * debajo del título en la portada y el cierre, cinta tricolor finita. 1080×1350, en el orden enviado.
  */
 
-type Placa = {pos: string; lado?: 'arriba' | 'abajo'; volanta?: string; titulo?: React.ReactNode; logo?: boolean; logoArriba?: boolean; alzar?: number};
+type Placa = {pos: string; lado?: 'arriba' | 'abajo'; volanta?: string; titulo?: React.ReactNode; logo?: boolean; logoArriba?: boolean; alzar?: number; sub?: string};
 const D = (t: string) => <span style={{color: C.sol}}>{t}</span>;
 
 const PLACAS: Placa[] = [
-	{pos: '50% 45%', volanta: 'ACTO DE EGRESO · NIVEL PRIMARIO', titulo: <>Un gran paso hacia una {D('nueva etapa')}</>, logo: true, alzar: 300},
+	{pos: '50% 45%', volanta: 'ACTO DE EGRESO · NIVEL PRIMARIO', titulo: <>Un gran paso hacia<br />una {D('nueva etapa')}</>, logo: true, alzar: 300},
 	{pos: '50% 60%', lado: 'arriba', titulo: <>¡Llegó el {D('día')}!</>},
 	{pos: '50% 55%', lado: 'arriba', titulo: <>Nuestras {D('banderas')}</>, logoArriba: true},
 	{pos: '50% 50%'},
@@ -20,8 +20,8 @@ const PLACAS: Placa[] = [
 	{pos: '50% 50%', titulo: <>Con {D('orgullo')}</>},
 	{pos: '50% 50%', titulo: <>¡A {D('celebrar')}!</>},
 	{pos: '50% 50%', lado: 'arriba', titulo: <>Un recuerdo {D('para siempre')}</>},
-	{pos: '50% 60%', volanta: 'EGRESADOS 2026', titulo: <>6.º {D('A')}</>},
-	{pos: '50% 60%', volanta: 'EGRESADOS 2026', titulo: <>6.º {D('B')}</>},
+	{pos: '50% 60%', titulo: <>Egresados {D('2026')}</>, sub: '6.º A'},
+	{pos: '50% 60%', titulo: <>Egresados {D('2026')}</>, sub: '6.º B'},
 	{pos: '50% 50%', titulo: <>Rumbo a la {D('Secundaria')}</>, logo: true},
 ];
 export const EGRESO_PRIM_PLACAS = PLACAS.length;
@@ -44,15 +44,16 @@ export const CarruselEgresoPrimaria: React.FC = () => {
 					)}
 					<div style={{position: 'absolute', left: 56, right: 56, [abajo ? 'bottom' : 'top']: abajo ? 64 + alzar : 60, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
 						{p.logoArriba && (
-							<div style={{marginBottom: 20, width: 130, height: 130, borderRadius: '50%', background: C.papel, boxShadow: '0 10px 30px rgba(0,0,0,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-								<Img src={staticFile('img/escudo.png')} style={{width: 91}} />
+							<div style={{marginBottom: 20, width: 112, height: 112, borderRadius: '50%', background: C.papel, boxShadow: '0 10px 30px rgba(0,0,0,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+								<Img src={staticFile('img/escudo.png')} style={{width: 78}} />
 							</div>
 						)}
-						{p.volanta && <div style={{fontWeight: 700, fontSize: 28, letterSpacing: "0.16em", color: C.doradoClaro, marginBottom: 12}}>{p.volanta}</div>}
-						<div style={{fontFamily: DISPLAY, fontWeight: 700, fontSize: p.logo ? 84 : 92, lineHeight: 1.04, letterSpacing: '-0.02em', color: C.papel, textShadow: '0 6px 26px rgba(11,20,64,0.6)'}}>{p.titulo}</div>
+						{p.volanta && <div style={{fontWeight: 600, fontSize: 24, letterSpacing: "0.16em", color: C.doradoClaro, marginBottom: 12}}>{p.volanta}</div>}
+						<div style={{fontFamily: DISPLAY, fontWeight: 600, fontSize: p.logo ? 66 : 68, lineHeight: 1.08, letterSpacing: '-0.01em', color: C.papel, textShadow: '0 6px 26px rgba(11,20,64,0.6)'}}>{p.titulo}</div>
+						{p.sub && <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 46, letterSpacing: '0.04em', color: C.doradoClaro, marginTop: 8}}>{p.sub}</div>}
 						{p.logo && (
-							<div style={{marginTop: 22, width: 130, height: 130, borderRadius: '50%', background: C.papel, boxShadow: '0 10px 30px rgba(0,0,0,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-								<Img src={staticFile('img/escudo.png')} style={{width: 91}} />
+							<div style={{marginTop: 22, width: 112, height: 112, borderRadius: '50%', background: C.papel, boxShadow: '0 10px 30px rgba(0,0,0,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+								<Img src={staticFile('img/escudo.png')} style={{width: 78}} />
 							</div>
 						)}
 					</div>
