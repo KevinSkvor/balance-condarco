@@ -8,21 +8,20 @@ import {C, DISPLAY, SANS} from '../lib';
  * debajo del título en la portada y el cierre, cinta tricolor finita. 1080×1350, en el orden enviado.
  */
 
-type Placa = {pos: string; lado?: 'arriba' | 'abajo'; volanta?: string; titulo?: React.ReactNode; logo?: boolean; logoArriba?: boolean; alzar?: number; sub?: string; claro?: boolean};
+type Placa = {foto: number; pos: string; firma?: {x: number; y: number}; lado?: 'arriba' | 'abajo'; volanta?: string; titulo?: React.ReactNode; logo?: boolean; logoArriba?: boolean; alzar?: number; sub?: string; claro?: boolean};
 const D = (t: string) => <span style={{color: C.sol}}>{t}</span>;
 
 const PLACAS: Placa[] = [
-	{pos: '50% 45%', volanta: 'ACTO DE EGRESO · NIVEL PRIMARIO', titulo: <>Un gran paso hacia<br />una <span style={{color: C.bordo}}>nueva etapa</span></>, lado: 'arriba', logoArriba: true, claro: true},
-	{pos: '50% 60%', lado: 'arriba', titulo: <>¡Llegó el {D('día')}!</>},
-	{pos: '50% 55%', lado: 'arriba', logoArriba: true},
-	{pos: '50% 50%'},
-	{pos: '50% 50%', titulo: <>¡Lo {D('lograron')}!</>},
-	{pos: '50% 50%', titulo: <>Con {D('orgullo')}</>},
-	{pos: '50% 50%', titulo: <>¡A {D('celebrar')}!</>},
-	{pos: '50% 50%', lado: 'arriba', titulo: <>Un recuerdo {D('para siempre')}</>},
-	{pos: '50% 60%', titulo: <>Egresados {D('2026')}</>, sub: '6.º A'},
-	{pos: '50% 60%', titulo: <>Egresados {D('2026')}</>, sub: '6.º B'},
-	{pos: '50% 50%', titulo: <>Rumbo a la {D('Secundaria')}</>, logo: true},
+	{foto: 4, pos: '50% 50%', firma: {x: 790, y: 846}},
+	{foto: 2, pos: '50% 60%', lado: 'arriba', titulo: <>¡Llegó el {D('día')}!</>},
+	{foto: 3, pos: '50% 55%', lado: 'arriba', logoArriba: true},
+	{foto: 5, pos: '50% 50%', titulo: <>¡Lo {D('lograron')}!</>},
+	{foto: 6, pos: '50% 50%', titulo: <>Con {D('orgullo')}</>},
+	{foto: 7, pos: '50% 50%', titulo: <>¡A {D('celebrar')}!</>},
+	{foto: 8, pos: '50% 50%', lado: 'arriba', titulo: <>Un recuerdo {D('para siempre')}</>},
+	{foto: 9, pos: '50% 60%', titulo: <>Egresados {D('2026')}</>, sub: '6.º A'},
+	{foto: 10, pos: '50% 60%', titulo: <>Egresados {D('2026')}</>, sub: '6.º B'},
+	{foto: 11, pos: '50% 50%', titulo: <>Rumbo a la {D('Secundaria')}</>, logo: true},
 ];
 export const EGRESO_PRIM_PLACAS = PLACAS.length;
 
@@ -34,7 +33,7 @@ export const CarruselEgresoPrimaria: React.FC = () => {
 	const alzar = p.alzar ?? 0;
 	return (
 		<AbsoluteFill style={{background: C.noche, fontFamily: SANS}}>
-			<Img src={staticFile(`img/egreso-prim/foto${String(i + 1).padStart(2, '0')}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.pos}} />
+			<Img src={staticFile(`img/egreso-prim/foto${String(p.foto).padStart(2, '0')}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.pos}} />
 			{(p.titulo || p.logoArriba) && (
 				<>
 					{p.claro || !p.titulo ? null : alzar ? (
@@ -58,6 +57,14 @@ export const CarruselEgresoPrimaria: React.FC = () => {
 						)}
 					</div>
 				</>
+			)}
+			{p.firma && (
+				<div style={{position: 'absolute', left: p.firma.x, top: p.firma.y, transform: 'translate(-50%, -50%)', display: 'flex', alignItems: 'center', gap: 14, whiteSpace: 'nowrap'}}>
+					<div style={{width: 62, height: 62, borderRadius: '50%', background: C.papel, boxShadow: '0 6px 18px rgba(0,0,0,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+						<Img src={staticFile('img/escudo.png')} style={{width: 43}} />
+					</div>
+					<div style={{fontWeight: 600, fontSize: 21, letterSpacing: '0.16em', color: C.papel, textShadow: '0 2px 10px rgba(11,20,64,0.85)'}}>ACTO DE EGRESO · NIVEL PRIMARIO</div>
+				</div>
 			)}
 			<div style={{position: 'absolute', left: 0, right: 0, bottom: 0, display: 'flex', height: 12}}>
 				{[C.sol, C.celeste, C.bordo].map((c) => (
