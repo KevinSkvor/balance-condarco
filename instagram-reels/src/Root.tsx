@@ -161,7 +161,7 @@ export const RemotionRoot: React.FC = () => (
 		<Composition id="CarruselActividades" component={CarruselActividades} durationInFrames={ACTIVIDADES_PLACAS} fps={30} width={1080} height={1350} />
 		<Composition id="InscripcionesHistoria" component={InscripcionesHistoria} durationInFrames={INSCRIPCIONES_FRAMES} fps={30} width={1080} height={1920} />
 		<Composition id="InscripcionesFeed" component={InscripcionesFeed} durationInFrames={INSCRIPCIONES_FRAMES} fps={30} width={1080} height={1350} />
-		<Composition id="CarruselEgresoPrimaria" component={CarruselEgresoPrimaria} durationInFrames={EGRESO_PRIM_PLACAS} fps={30} width={1080} height={1350} />
+		<Composition id="CarruselEgresoPrimaria" component={CarruselEgresoPrimaria} durationInFrames={EGRESO_PRIM_PLACAS} fps={30} width={1080} height={1440} />
 		<Still id="PostGranja" component={PostGranja} width={1080} height={1440} />
 		<Still id="PostGranja2" component={PostGranja2} width={1080} height={1440} />
 		<Still id="PostGranja3" component={PostGranja3} width={1080} height={1440} />

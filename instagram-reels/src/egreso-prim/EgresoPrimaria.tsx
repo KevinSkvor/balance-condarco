@@ -5,14 +5,14 @@ import {C, DISPLAY, SANS} from '../lib';
 /**
  * Carrusel "Acto de Egreso · Nivel Primario 2026", con el estilo del de Olimpíadas Malvinenses:
  * foto completa a sangre, degradé azul suave, título blanco con palabra dorada, escudo
- * debajo del título en la portada y el cierre, cinta tricolor finita. 1080×1350, en el orden enviado.
+ * debajo del título en la portada y el cierre, cinta tricolor finita. 1080×1440 (3:4, como las fotos originales), en el orden enviado.
  */
 
 type Placa = {foto: number; pos: string; firma?: {x: number; y: number}; lado?: 'arriba' | 'abajo'; volanta?: string; titulo?: React.ReactNode; logo?: boolean; logoArriba?: boolean; alzar?: number; sub?: string; claro?: boolean};
 const D = (t: string) => <span style={{color: C.sol}}>{t}</span>;
 
 const PLACAS: Placa[] = [
-	{foto: 4, pos: '50% 50%', firma: {x: 790, y: 846}},
+	{foto: 4, pos: '50% 50%', firma: {x: 870, y: 1300}},
 	{foto: 2, pos: '50% 60%', lado: 'arriba', titulo: <>¡Llegó el {D('día')}!</>},
 	{foto: 3, pos: '50% 55%', lado: 'arriba', logoArriba: true},
 	{foto: 5, pos: '50% 50%', titulo: <>¡Lo {D('lograron')}!</>},
@@ -59,11 +59,12 @@ export const CarruselEgresoPrimaria: React.FC = () => {
 				</>
 			)}
 			{p.firma && (
-				<div style={{position: 'absolute', left: p.firma.x, top: p.firma.y, transform: 'translate(-50%, -50%)', display: 'flex', alignItems: 'center', gap: 14, whiteSpace: 'nowrap'}}>
-					<div style={{width: 62, height: 62, borderRadius: '50%', background: C.papel, boxShadow: '0 6px 18px rgba(0,0,0,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-						<Img src={staticFile('img/escudo.png')} style={{width: 43}} />
+				<div style={{position: 'absolute', left: p.firma.x, top: p.firma.y, transform: 'translate(-50%, -50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', whiteSpace: 'nowrap'}}>
+					<div style={{width: 96, height: 96, borderRadius: '50%', background: C.papel, boxShadow: '0 8px 22px rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+						<Img src={staticFile('img/escudo.png')} style={{width: 67}} />
 					</div>
-					<div style={{fontWeight: 600, fontSize: 21, letterSpacing: '0.16em', color: C.papel, textShadow: '0 2px 10px rgba(11,20,64,0.85)'}}>ACTO DE EGRESO · NIVEL PRIMARIO</div>
+					<div style={{marginTop: 12, fontFamily: DISPLAY, fontWeight: 600, fontSize: 40, letterSpacing: '0.01em', color: C.papel, textShadow: '0 2px 12px rgba(11,20,64,0.9)'}}>Acto de egreso</div>
+					<div style={{marginTop: 2, fontWeight: 600, fontSize: 22, letterSpacing: '0.2em', color: C.doradoClaro, textShadow: '0 2px 10px rgba(11,20,64,0.9)'}}>NIVEL PRIMARIO</div>
 				</div>
 			)}
 			<div style={{position: 'absolute', left: 0, right: 0, bottom: 0, display: 'flex', height: 12}}>
