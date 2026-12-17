@@ -14,7 +14,7 @@ const D = (t: string) => <span style={{color: C.sol}}>{t}</span>;
 const PLACAS: Placa[] = [
 	{foto: 4, pos: '50% 50%', firma: {x: 870, y: 1300}},
 	{foto: 2, pos: '50% 60%', lado: 'arriba', titulo: <>¡Llegó el {D('día')}!</>},
-	{foto: 3, pos: '50% 55%', lado: 'arriba', logoArriba: true},
+	{foto: 3, pos: '50% 55%'},
 	{foto: 5, pos: '50% 50%', titulo: <>¡Lo {D('lograron')}!</>},
 	{foto: 6, pos: '50% 50%', titulo: <>Con {D('orgullo')}</>},
 	{foto: 7, pos: '50% 50%', titulo: <>¡A {D('celebrar')}!</>},
