@@ -1,0 +1,58 @@
+import React from 'react';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {C, DISPLAY, SANS} from '../lib';
+
+/**
+ * Carrusel "Acto de Egreso · Nivel Primario 2026", con el estilo del de Olimpíadas Malvinenses:
+ * foto completa a sangre, degradé azul suave, título blanco con palabra dorada, escudo
+ * debajo del título en la portada y el cierre, cinta tricolor finita. 1080×1350, en el orden enviado.
+ */
+
+type Placa = {pos: string; lado?: 'arriba' | 'abajo'; volanta?: string; titulo?: React.ReactNode; logo?: boolean};
+const D = (t: string) => <span style={{color: C.sol}}>{t}</span>;
+
+const PLACAS: Placa[] = [
+	{pos: '50% 45%', volanta: 'ACTO DE EGRESO · NIVEL PRIMARIO', titulo: <>Un gran paso hacia una {D('nueva etapa')}</>, logo: true},
+	{pos: '50% 60%', lado: 'arriba', titulo: <>¡Llegó el {D('día')}!</>},
+	{pos: '50% 55%', lado: 'arriba', titulo: <>Nuestras {D('banderas')}</>},
+	{pos: '50% 50%', titulo: <>Con sus {D('docentes')}</>},
+	{pos: '50% 50%', titulo: <>¡Lo {D('lograron')}!</>},
+	{pos: '50% 50%', titulo: <>Con {D('orgullo')}</>},
+	{pos: '50% 50%', titulo: <>¡A {D('celebrar')}!</>},
+	{pos: '50% 50%', lado: 'arriba', titulo: <>Un recuerdo {D('para siempre')}</>},
+	{pos: '50% 60%', titulo: <>Egresados {D('2026')}</>},
+	{pos: '50% 60%'},
+	{pos: '50% 50%', titulo: <>Rumbo a la {D('Secundaria')}</>, logo: true},
+];
+export const EGRESO_PRIM_PLACAS = PLACAS.length;
+
+export const CarruselEgresoPrimaria: React.FC = () => {
+	const i = useCurrentFrame();
+	const p = PLACAS[i];
+	const abajo = (p.lado ?? 'abajo') === 'abajo';
+	const alto = p.logo ? 640 : 460;
+	return (
+		<AbsoluteFill style={{background: C.noche, fontFamily: SANS}}>
+			<Img src={staticFile(`img/egreso-prim/foto${String(i + 1).padStart(2, '0')}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.pos}} />
+			{p.titulo && (
+				<>
+					<div style={{position: 'absolute', left: 0, right: 0, [abajo ? 'bottom' : 'top']: 0, height: alto, background: `linear-gradient(${abajo ? '0deg' : '180deg'}, rgba(11,20,64,0.9) 0%, rgba(11,20,64,0.5) 55%, rgba(11,20,64,0) 100%)`}} />
+					<div style={{position: 'absolute', left: 56, right: 56, [abajo ? 'bottom' : 'top']: abajo ? 64 : 60, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+						{p.volanta && <div style={{fontWeight: 700, fontSize: 28, letterSpacing: "0.16em", color: C.doradoClaro, marginBottom: 12}}>{p.volanta}</div>}
+						<div style={{fontFamily: DISPLAY, fontWeight: 700, fontSize: p.logo ? 84 : 92, lineHeight: 1.04, letterSpacing: '-0.02em', color: C.papel, textShadow: '0 6px 26px rgba(11,20,64,0.6)'}}>{p.titulo}</div>
+						{p.logo && (
+							<div style={{marginTop: 22, width: 130, height: 130, borderRadius: '50%', background: C.papel, boxShadow: '0 10px 30px rgba(0,0,0,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+								<Img src={staticFile('img/escudo.png')} style={{width: 91}} />
+							</div>
+						)}
+					</div>
+				</>
+			)}
+			<div style={{position: 'absolute', left: 0, right: 0, bottom: 0, display: 'flex', height: 12}}>
+				{[C.sol, C.celeste, C.bordo].map((c) => (
+					<div key={c} style={{flex: 1, background: c}} />
+				))}
+			</div>
+		</AbsoluteFill>
+	);
+};
