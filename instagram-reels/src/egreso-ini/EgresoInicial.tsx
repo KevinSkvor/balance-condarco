@@ -14,9 +14,9 @@ const PLACAS: Placa[] = [
 	{foto: 1, pos: '50% 50%', firma: {x: 50, y: 48}},
 	{foto: 2, pos: '50% 50%', lado: 'arriba', titulo: <>¡Llegó el {D('día')}!</>},
 	{foto: 3, pos: '50% 50%'},
-	{foto: 4, pos: '50% 50%', lado: 'arriba', titulo: <>Un viaje de {D('recuerdos')}</>},
-	{foto: 5, pos: '50% 50%'},
-	{foto: 6, pos: '50% 50%'},
+	{foto: 4, pos: '50% 50%', lado: 'arriba', titulo: <>Un viaje por el {D('tiempo')}</>},
+	{foto: 5, pos: '50% 50%', titulo: <>¡Gracias, seño {D('Bren')}!</>},
+	{foto: 6, pos: '50% 50%', titulo: <>¡Gracias, seño {D('Flor')}!</>},
 	{foto: 7, pos: '50% 50%', titulo: <>Un abrazo {D('enorme')}</>},
 	{foto: 8, pos: '50% 50%', titulo: <>¡Lo {D('lograron')}!</>},
 	{foto: 9, pos: '50% 50%', titulo: <>Con {D('orgullo')}</>},
@@ -59,15 +59,18 @@ export const CarruselEgresoInicial: React.FC = () => {
 				</>
 			)}
 			{p.firma && (
-				<div style={{position: 'absolute', left: p.firma.x, top: p.firma.y, display: 'flex', alignItems: 'center', gap: 18, whiteSpace: 'nowrap'}}>
-					<div style={{width: 96, height: 96, borderRadius: '50%', background: C.papel, boxShadow: '0 6px 18px rgba(0,0,0,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-						<Img src={staticFile('img/escudo.png')} style={{width: 67}} />
+				<>
+					<div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 380, background: 'linear-gradient(180deg, rgba(11,20,64,0.88) 0%, rgba(11,20,64,0.5) 55%, rgba(11,20,64,0) 100%)'}} />
+					<div style={{position: 'absolute', left: p.firma.x, top: p.firma.y, display: 'flex', alignItems: 'center', gap: 20, whiteSpace: 'nowrap'}}>
+						<div style={{width: 104, height: 104, borderRadius: '50%', background: C.papel, boxShadow: '0 6px 18px rgba(0,0,0,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+							<Img src={staticFile('img/escudo.png')} style={{width: 72}} />
+						</div>
+						<div style={{display: 'flex', flexDirection: 'column'}}>
+							<div style={{fontWeight: 700, fontSize: 36, letterSpacing: '0.14em', color: C.papel, textShadow: '0 2px 12px rgba(11,20,64,0.8)'}}>ACTO DE EGRESO</div>
+							<div style={{marginTop: 4, fontWeight: 600, fontSize: 28, letterSpacing: '0.2em', color: C.doradoClaro, textShadow: '0 2px 10px rgba(11,20,64,0.8)'}}>NIVEL INICIAL</div>
+						</div>
 					</div>
-					<div style={{display: 'flex', flexDirection: 'column'}}>
-						<div style={{fontFamily: DISPLAY, fontWeight: 600, fontSize: 44, lineHeight: 1.05, color: C.azul}}>Acto de egreso</div>
-						<div style={{marginTop: 4, fontWeight: 700, fontSize: 22, letterSpacing: '0.2em', color: C.bordo}}>NIVEL INICIAL</div>
-					</div>
-				</div>
+				</>
 			)}
 			<div style={{position: 'absolute', left: 0, right: 0, bottom: 0, display: 'flex', height: 12}}>
 				{[C.sol, C.celeste, C.bordo].map((c) => (
