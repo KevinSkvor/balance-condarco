@@ -18,8 +18,8 @@ const PLACAS: Placa[] = [
 	{foto: 5, pos: '50% 50%', titulo: <>¡Gracias, seño {D('Bren')}!</>},
 	{foto: 6, pos: '50% 50%', titulo: <>¡Gracias, seño {D('Flor')}!</>},
 	{foto: 7, pos: '50% 50%', titulo: <>Un abrazo {D('enorme')}</>},
-	{foto: 8, pos: '50% 50%', titulo: <>¡Lo {D('lograron')}!</>},
-	{foto: 9, pos: '50% 50%', titulo: <>Con {D('orgullo')}</>},
+	{foto: 8, pos: '50% 50%'},
+	{foto: 9, pos: '50% 50%'},
 	{foto: 10, pos: '50% 50%', titulo: <>¡A {D('celebrar')}!</>},
 	{foto: 11, pos: '50% 50%', titulo: <>¡Felicitaciones, {D('egresados')}!</>, logo: true},
 ];
