@@ -41,6 +41,7 @@ import {JARDIN_FRAMES, MuestraJardin} from './jardin/MuestraJardin';
 import {GALA_FRAMES, GalaEgresados} from './gala/GalaEgresados';
 import {ACTIVIDADES_PLACAS, CarruselActividades} from './actividades/Actividades';
 import {CarruselEgresoPrimaria, EGRESO_PRIM_PLACAS} from './egreso-prim/EgresoPrimaria';
+import {CarruselEgresoInicial, EGRESO_INI_PLACAS} from './egreso-ini/EgresoInicial';
 import {INSCRIPCIONES_FRAMES, InscripcionesFeed, InscripcionesHistoria} from './vacantes/InscripcionesAbiertas';
 import {JARDIN_TT_FRAMES, MuestraJardinTT} from './jardin-tt/MuestraJardinTT';
 import {CarruselOlimpiadas, OLIMPIADAS_PLACAS} from './olimpiadas/Olimpiadas';
@@ -162,6 +163,7 @@ export const RemotionRoot: React.FC = () => (
 		<Composition id="InscripcionesHistoria" component={InscripcionesHistoria} durationInFrames={INSCRIPCIONES_FRAMES} fps={30} width={1080} height={1920} />
 		<Composition id="InscripcionesFeed" component={InscripcionesFeed} durationInFrames={INSCRIPCIONES_FRAMES} fps={30} width={1080} height={1350} />
 		<Composition id="CarruselEgresoPrimaria" component={CarruselEgresoPrimaria} durationInFrames={EGRESO_PRIM_PLACAS} fps={30} width={1080} height={1440} />
+		<Composition id="CarruselEgresoInicial" component={CarruselEgresoInicial} durationInFrames={EGRESO_INI_PLACAS} fps={30} width={1080} height={1440} />
 		<Still id="PostGranja" component={PostGranja} width={1080} height={1440} />
 		<Still id="PostGranja2" component={PostGranja2} width={1080} height={1440} />
 		<Still id="PostGranja3" component={PostGranja3} width={1080} height={1440} />
