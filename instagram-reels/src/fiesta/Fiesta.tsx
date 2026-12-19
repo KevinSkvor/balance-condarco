@@ -9,7 +9,7 @@ import T from './timeline.json';
  * (audio/make_audio_fiesta.py) que baja bajo los videos. Cierre: gracias por el año compartido.
  */
 
-type Toma = {seg: number; foto?: string; video?: string; desde?: number; vol?: number; volanta?: string; titulo?: string; sub?: string; apaisada?: boolean; entera?: boolean; intro?: boolean; lento?: boolean};
+type Toma = {seg: number; foto?: string; video?: string; desde?: number; vol?: number; volanta?: string; titulo?: string; sub?: string; apaisada?: boolean; stickers?: {x: number; y: number; w: number; h: number; rot: number; bg: string; texto: string}[]; entera?: boolean; intro?: boolean; lento?: boolean};
 const TOMAS = T.tomas as Toma[];
 const FPS = T.fps;
 const XF = 8;
@@ -94,6 +94,22 @@ const Textos: React.FC<{t: Toma}> = ({t}) => {
 	const s = sp(f, 6, {damping: 14, stiffness: 150});
 	const sub = ease(f, 26, 44);
 	if (t.intro) return <Portada />;
+	if (t.stickers) {
+		const fondo: Record<string, string> = {sol: C.sol, bordo: C.bordo, papel: C.papel, celeste: C.celeste};
+		const letra: Record<string, string> = {sol: C.noche, bordo: C.papel, papel: C.azul, celeste: C.papel};
+		return (
+			<>
+				{t.stickers.map((k, i) => {
+					const e = sp(f, 8 + i * 5, {damping: 10, stiffness: 170});
+					return (
+						<div key={i} style={{position: 'absolute', left: k.x - k.w / 2, top: k.y - k.h / 2, width: k.w, height: k.h, borderRadius: 16, background: fondo[k.bg], border: `4px solid ${C.papel}`, boxShadow: '0 8px 18px rgba(0,0,0,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `rotate(${k.rot}deg) scale(${Math.min(e, 1.08)})`, opacity: Math.min(1, e * 2), fontFamily: DISPLAY, fontWeight: 800, fontSize: k.texto.length > 2 ? 36 : 34, color: letra[k.bg]}}>
+							{k.texto}
+						</div>
+					);
+				})}
+			</>
+		);
+	}
 	if (!t.titulo && !t.volanta) return null;
 	return (
 		<>

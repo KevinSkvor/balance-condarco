@@ -7,6 +7,12 @@
    "intro": true
   },
   {
+   "seg": 5.8,
+   "video": "v10",
+   "desde": 0.0,
+   "vol": 1
+  },
+  {
    "seg": 2.6,
    "foto": "foto2"
   },
@@ -88,7 +94,36 @@
   {
    "seg": 3.0,
    "foto": "foto10",
-   "apaisada": true
+   "apaisada": true,
+   "stickers": [
+    {
+     "x": 190,
+     "y": 838,
+     "w": 195,
+     "h": 104,
+     "rot": -7,
+     "bg": "sol",
+     "texto": "FIESTA"
+    },
+    {
+     "x": 495,
+     "y": 800,
+     "w": 190,
+     "h": 112,
+     "rot": 5,
+     "bg": "bordo",
+     "texto": "ALEGRÍA"
+    },
+    {
+     "x": 318,
+     "y": 922,
+     "w": 62,
+     "h": 62,
+     "rot": -10,
+     "bg": "sol",
+     "texto": "★"
+    }
+   ]
   },
   {
    "seg": 3.4,
