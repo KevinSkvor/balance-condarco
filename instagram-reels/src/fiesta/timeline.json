@@ -86,6 +86,11 @@
    "vol": 1
   },
   {
+   "seg": 3.0,
+   "foto": "foto10",
+   "apaisada": true
+  },
+  {
    "seg": 3.4,
    "foto": "foto8",
    "apaisada": true
