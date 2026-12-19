@@ -52,7 +52,7 @@ const Media: React.FC<{t: Toma; n: number}> = ({t, n}) => {
 /** Stickers festivos que tapan los carteles del mural en la portada (coordenadas del cuadro 1080×1920). */
 const STICKERS: {x: number; y: number; w: number; h: number; rot: number; bg: string; color: string; lineas: string[]; at: number}[] = [
 	{x: 150, y: 950, w: 340, h: 230, rot: -7, bg: C.sol, color: C.noche, lineas: ['FIESTA'], at: 30},
-	{x: 880, y: 535, w: 330, h: 230, rot: 7, bg: C.papel, color: C.azul, lineas: ['MUCHA', 'AMISTAD'], at: 38},
+	{x: 880, y: 535, w: 330, h: 230, rot: 7, bg: C.papel, color: C.azul, lineas: ['AMISTAD'], at: 38},
 	{x: 905, y: 760, w: 300, h: 160, rot: -5, bg: C.celeste, color: C.papel, lineas: ['¡A', 'BAILAR!'], at: 46},
 	{x: 900, y: 985, w: 320, h: 250, rot: 4, bg: C.bordo, color: C.papel, lineas: ['ALEGRÍA'], at: 54},
 	{x: 385, y: 1215, w: 330, h: 140, rot: 4, bg: C.papel, color: C.bordo, lineas: ['¡BRINDEMOS!'], at: 62},
