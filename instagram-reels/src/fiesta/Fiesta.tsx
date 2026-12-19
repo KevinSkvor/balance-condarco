@@ -49,11 +49,52 @@ const Media: React.FC<{t: Toma; n: number}> = ({t, n}) => {
 	return <AbsoluteFill style={{background: C.noche}}>{el({width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`})}</AbsoluteFill>;
 };
 
+/** Stickers festivos que tapan los carteles del mural en la portada (coordenadas del cuadro 1080×1920). */
+const STICKERS: {x: number; y: number; w: number; h: number; rot: number; bg: string; color: string; lineas: string[]; at: number}[] = [
+	{x: 150, y: 950, w: 340, h: 230, rot: -7, bg: C.sol, color: C.noche, lineas: ['¡QUÉ', 'FIESTA!'], at: 30},
+	{x: 880, y: 535, w: 330, h: 230, rot: 7, bg: C.papel, color: C.azul, lineas: ['MUCHA', 'AMISTAD'], at: 38},
+	{x: 905, y: 760, w: 300, h: 160, rot: -5, bg: C.celeste, color: C.papel, lineas: ['¡A', 'BAILAR!'], at: 46},
+	{x: 900, y: 985, w: 320, h: 250, rot: 4, bg: C.bordo, color: C.papel, lineas: ['PURA', 'ALEGRÍA'], at: 54},
+	{x: 385, y: 1215, w: 330, h: 140, rot: 4, bg: C.papel, color: C.bordo, lineas: ['¡BRINDEMOS!'], at: 62},
+	{x: 762, y: 1268, w: 96, h: 96, rot: -10, bg: C.sol, color: C.noche, lineas: ['★'], at: 70},
+];
+
+const Portada: React.FC = () => {
+	const f = useCurrentFrame();
+	const s = sp(f, 6, {damping: 14, stiffness: 150});
+	return (
+		<>
+			{STICKERS.map((k, i) => {
+				const e = sp(f, k.at, {damping: 9, stiffness: 170});
+				return (
+					<div key={i} style={{position: 'absolute', left: k.x - k.w / 2, top: k.y - k.h / 2, width: k.w, height: k.h, borderRadius: 28, background: k.bg, border: `6px solid ${C.papel}`, boxShadow: '0 14px 30px rgba(0,0,0,0.45)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `rotate(${k.rot}deg) scale(${Math.min(e, 1.08)})`, opacity: Math.min(1, e * 2)}}>
+						{k.lineas.map((l) => (
+							<div key={l} style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: k.lineas.length > 1 ? 60 : 50, lineHeight: 1.0, letterSpacing: '0.01em', color: k.color}}>{l}</div>
+						))}
+					</div>
+				);
+			})}
+			<div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 760, background: 'linear-gradient(0deg, rgba(11,20,64,0.92) 0%, rgba(11,20,64,0.6) 55%, rgba(11,20,64,0) 100%)'}} />
+			<div style={{position: 'absolute', left: 56, right: 56, bottom: 120, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: Math.min(1, s * 2), transform: `translateY(${(1 - Math.min(s, 1)) * 40}px)`}}>
+				<div style={{width: 170, height: 170, borderRadius: '50%', background: C.papel, boxShadow: '0 16px 40px rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 24}}>
+					<Img src={staticFile('img/escudo.png')} style={{width: 118}} />
+				</div>
+				<div style={{fontFamily: DISPLAY, fontWeight: 700, fontSize: 104, lineHeight: 1.02, letterSpacing: '-0.02em', color: C.papel}}>
+					Despedida <span style={{color: C.sol}}>de año</span>
+				</div>
+				<div style={{fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: '0.16em', color: C.papel, marginTop: 18}}>ÁLVAREZ CONDARCO</div>
+				<div style={{fontFamily: DISPLAY, fontWeight: 700, fontSize: 64, color: C.sol, marginTop: 6}}>2026</div>
+			</div>
+		</>
+	);
+};
+
 const Textos: React.FC<{t: Toma}> = ({t}) => {
 	const f = useCurrentFrame();
 	const s = sp(f, 6, {damping: 14, stiffness: 150});
 	const sub = ease(f, 26, 44);
-	if (!t.titulo && !t.volanta && !t.intro) return null;
+	if (t.intro) return <Portada />;
+	if (!t.titulo && !t.volanta) return null;
 	return (
 		<>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 0, height: t.intro ? 1000 : 820, background: 'linear-gradient(180deg, rgba(11,20,64,0.85) 0%, rgba(11,20,64,0.45) 60%, rgba(11,20,64,0) 100%)'}} />
