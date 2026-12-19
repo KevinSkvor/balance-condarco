@@ -94,18 +94,36 @@ const Toma: React.FC<{t: Toma; n: number; primera: boolean}> = ({t, n, primera})
 	);
 };
 
+/** Cierre: la foto grupal del equipo y el agradecimiento que aparece palabra por palabra. */
+const PALABRAS: [string, boolean][] = [['¡Gracias', false], ['por', false], ['este', false], ['año', true], ['compartido!', true]];
 const Cierre: React.FC = () => {
 	const f = useCurrentFrame();
-	const s = sp(f, 4, {damping: 13, stiffness: 120});
+	const foto = ease(f, 0, 16);
+	const z = 1.06 - 0.06 * ease(f, 0, 210);
 	return (
-		<AbsoluteFill style={{background: C.crema, alignItems: 'center', opacity: ease(f, 0, 12)}}>
-			<div style={{position: 'absolute', top: 500, width: 460, height: 460, borderRadius: '50%', background: C.doradoClaro, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.85 + 0.15 * Math.min(s, 1)})`}}>
-				<Img src={staticFile('img/escudo.png')} style={{width: 290}} />
+		<AbsoluteFill style={{background: C.noche, alignItems: 'center', opacity: foto}}>
+			<Img src={staticFile('img/fiesta/foto9.jpg')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(36px) brightness(0.45)', transform: 'scale(1.25)'}} />
+			<div style={{position: 'absolute', left: 30, right: 30, top: 640, height: 780, padding: 14, background: C.papel, borderRadius: 30, boxShadow: '0 30px 70px rgba(0,0,0,0.45)'}}>
+				<div style={{width: '100%', height: '100%', borderRadius: 20, overflow: 'hidden'}}>
+					<Img src={staticFile('img/fiesta/foto9.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`}} />
+				</div>
 			</div>
-			<div style={{position: 'absolute', top: 1020, left: 80, right: 80, textAlign: 'center', fontFamily: DISPLAY, fontSize: 70, lineHeight: 1.08, fontWeight: 700, color: C.azul, opacity: ease(f, 14, 30)}}>
-				¡Gracias por este año <span style={{color: C.bordo}}>compartido</span>!
+			<div style={{position: 'absolute', top: 250, left: 60, right: 60, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 24, fontFamily: DISPLAY, fontWeight: 700, fontSize: 96, lineHeight: 1.08, letterSpacing: '-0.02em'}}>
+				{PALABRAS.map(([w, dorado], i) => {
+					const s = sp(f, 18 + i * 9, {damping: 13, stiffness: 140});
+					return (
+						<span key={i} style={{color: dorado ? C.sol : C.papel, opacity: Math.min(1, s * 2), transform: `translateY(${(1 - Math.min(s, 1)) * 40}px)`, display: 'inline-block', textShadow: '0 6px 26px rgba(11,20,64,0.6)'}}>
+							{w}
+						</span>
+					);
+				})}
 			</div>
-			<div style={{position: 'absolute', top: 1260, fontFamily: SANS, fontSize: 34, color: C.tintaSuave, opacity: ease(f, 28, 44)}}>Instituto Álvarez Condarco</div>
+			<div style={{position: 'absolute', top: 1480, display: 'flex', alignItems: 'center', gap: 20, opacity: ease(f, 70, 90), transform: `translateY(${(1 - ease(f, 70, 90)) * 20}px)`}}>
+				<div style={{width: 110, height: 110, borderRadius: '50%', background: C.papel, boxShadow: '0 10px 26px rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+					<Img src={staticFile('img/escudo.png')} style={{width: 76}} />
+				</div>
+				<div style={{fontFamily: SANS, fontWeight: 700, fontSize: 34, letterSpacing: '0.14em', color: C.papel}}>INSTITUTO ÁLVAREZ CONDARCO</div>
+			</div>
 		</AbsoluteFill>
 	);
 };
