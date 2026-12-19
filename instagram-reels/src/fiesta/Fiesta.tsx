@@ -51,10 +51,10 @@ const Media: React.FC<{t: Toma; n: number}> = ({t, n}) => {
 
 /** Stickers festivos que tapan los carteles del mural en la portada (coordenadas del cuadro 1080×1920). */
 const STICKERS: {x: number; y: number; w: number; h: number; rot: number; bg: string; color: string; lineas: string[]; at: number}[] = [
-	{x: 150, y: 950, w: 340, h: 230, rot: -7, bg: C.sol, color: C.noche, lineas: ['¡QUÉ', 'FIESTA!'], at: 30},
+	{x: 150, y: 950, w: 340, h: 230, rot: -7, bg: C.sol, color: C.noche, lineas: ['FIESTA'], at: 30},
 	{x: 880, y: 535, w: 330, h: 230, rot: 7, bg: C.papel, color: C.azul, lineas: ['MUCHA', 'AMISTAD'], at: 38},
 	{x: 905, y: 760, w: 300, h: 160, rot: -5, bg: C.celeste, color: C.papel, lineas: ['¡A', 'BAILAR!'], at: 46},
-	{x: 900, y: 985, w: 320, h: 250, rot: 4, bg: C.bordo, color: C.papel, lineas: ['PURA', 'ALEGRÍA'], at: 54},
+	{x: 900, y: 985, w: 320, h: 250, rot: 4, bg: C.bordo, color: C.papel, lineas: ['ALEGRÍA'], at: 54},
 	{x: 385, y: 1215, w: 330, h: 140, rot: 4, bg: C.papel, color: C.bordo, lineas: ['¡BRINDEMOS!'], at: 62},
 	{x: 762, y: 1268, w: 96, h: 96, rot: -10, bg: C.sol, color: C.noche, lineas: ['★'], at: 70},
 ];
@@ -69,7 +69,7 @@ const Portada: React.FC = () => {
 				return (
 					<div key={i} style={{position: 'absolute', left: k.x - k.w / 2, top: k.y - k.h / 2, width: k.w, height: k.h, borderRadius: 28, background: k.bg, border: `6px solid ${C.papel}`, boxShadow: '0 14px 30px rgba(0,0,0,0.45)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `rotate(${k.rot}deg) scale(${Math.min(e, 1.08)})`, opacity: Math.min(1, e * 2)}}>
 						{k.lineas.map((l) => (
-							<div key={l} style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: k.lineas.length > 1 ? 60 : 50, lineHeight: 1.0, letterSpacing: '0.01em', color: k.color}}>{l}</div>
+							<div key={l} style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: k.lineas.length > 1 ? 60 : k.lineas[0].length <= 7 ? 66 : 50, lineHeight: 1.0, letterSpacing: '0.01em', color: k.color}}>{l}</div>
 						))}
 					</div>
 				);
