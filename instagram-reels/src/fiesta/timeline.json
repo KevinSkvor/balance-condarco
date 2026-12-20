@@ -89,7 +89,8 @@
    "seg": 5.3,
    "video": "v9",
    "desde": 0.0,
-   "vol": 1
+   "vol": 1,
+   "titulo": "¡Salud!"
   },
   {
    "seg": 3.0,
@@ -123,12 +124,14 @@
      "bg": "sol",
      "texto": "★"
     }
-   ]
+   ],
+   "titulo": "Equipazo"
   },
   {
    "seg": 3.4,
    "foto": "foto8",
-   "apaisada": true
+   "apaisada": true,
+   "titulo": "Equipazo"
   }
  ],
  "cierre": 7.0
