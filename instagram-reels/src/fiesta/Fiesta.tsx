@@ -135,7 +135,7 @@ const Textos: React.FC<{t: Toma}> = ({t}) => {
 				) : (
 					<>
 						{t.volanta && <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 30, letterSpacing: '0.16em', color: F.oro, marginBottom: 12}}>{t.volanta}</div>}
-						{t.titulo && <div style={{fontFamily: DISPLAY, fontWeight: 700, fontSize: 96, lineHeight: 1.04, letterSpacing: '-0.02em', color: F.crema, textShadow: '0 6px 30px rgba(30,20,16,0.6)'}}>{t.titulo}</div>}
+						{t.titulo && <div style={{fontFamily: DISPLAY, fontWeight: 700, fontSize: t.titulo === '♥' ? 190 : 96, lineHeight: 1.04, letterSpacing: '-0.02em', color: t.titulo === '♥' ? F.coral : F.crema, textShadow: '0 6px 30px rgba(30,20,16,0.6)'}}>{t.titulo}</div>}
 						{t.sub && <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 40, color: F.naranja, marginTop: 16, opacity: sub}}>{t.sub}</div>}
 					</>
 				)}
