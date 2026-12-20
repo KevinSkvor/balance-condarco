@@ -25,11 +25,6 @@
    "foto": "foto4"
   },
   {
-   "seg": 3.0,
-   "foto": "foto5",
-   "apaisada": true
-  },
-  {
    "seg": 2.6,
    "foto": "foto6"
   },
@@ -126,6 +121,12 @@
     }
    ],
    "titulo": "Equipazo"
+  },
+  {
+   "seg": 3.0,
+   "foto": "foto5",
+   "apaisada": true,
+   "titulo": "Compañeros"
   },
   {
    "seg": 3.4,

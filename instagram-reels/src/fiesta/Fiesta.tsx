@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {C, DISPLAY, SANS, clamp, sp} from '../lib';
 import T from './timeline.json';
 
@@ -194,7 +194,7 @@ const Cierre: React.FC = () => {
 
 export const FiestaFinDeAnio: React.FC = () => (
 	<AbsoluteFill style={{background: F.noche, fontFamily: SANS}}>
-		<Audio src={staticFile('fiesta/soundtrack.wav')} />
+		{/* sin música de fondo: sólo el sonido original de los videos (la música se agrega en Instagram) */}
 		{TOMAS.map((t, i) => {
 			const a = inicios[i];
 			const n = Math.round(t.seg * FPS);
