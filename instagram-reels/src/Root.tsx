@@ -65,6 +65,7 @@ import TM from './museo/timeline.json';
 import {PortadaMuseo} from './museo/PortadaMuseo';
 import {HistoriaMuseo} from './museo/HistoriaMuseo';
 import {HistoriaInscripciones} from './historias/HistoriaInscripciones';
+import {HistoriaHorarios} from './historias/HistoriaHorarios';
 
 export const RemotionRoot: React.FC = () => (
 	<>
@@ -175,6 +176,7 @@ export const RemotionRoot: React.FC = () => (
 		<Still id="HistoriaPreguntas" component={HistoriaPreguntas} width={1080} height={1920} />
 		<Composition id="PortadaCondarco" component={PortadaCondarco} durationInFrames={TC.durationInFrames} fps={TC.fps} width={1080} height={1920} />
 		<Still id="HistoriaInscripciones" component={HistoriaInscripciones} width={1080} height={1920} />
+		<Still id="HistoriaHorarios" component={HistoriaHorarios} width={1080} height={1920} />
 		<Still id="AvisoSpam" component={AvisoSpam} width={1080} height={1920} />
 		<Still id="HistoriaEncuesta" component={HistoriaEncuesta} width={1080} height={1920} />
 	</>
